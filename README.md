@@ -1,5 +1,7 @@
 # ClearLedger
 
+[![ClearLedger verification](https://github.com/beaprogram/clearledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/beaprogram/clearledger/actions/workflows/ci.yml)
+
 **Payment reconciliation with explainable decisions, independent approval and recoverable processing.**
 
 A local portfolio application for a fictional Canadian operations team. Import invoices and settlement files, investigate mismatches, propose split allocations, and approve them as a different person. Replay frozen reconciliation inputs to compare rule versions or demonstrate recovery after an interrupted job claim.
@@ -75,7 +77,7 @@ npx playwright install chromium
 npm test
 ```
 
-See [docs/verification.md](docs/verification.md) for actual results and limitations. The H2 run is fast feedback; the Oracle run validates Flyway and Hibernate against the target database. CI is supplied in `.github/workflows/ci.yml`; local checks do not imply a GitHub Actions run occurred.
+See [docs/verification.md](docs/verification.md) for actual results and limitations. The H2 run is fast feedback; the Oracle run validates Flyway and Hibernate against the target database. GitHub Actions runs the backend, frontend, and browser checks. The badge at the top links to the current status.
 
 ## Stack and structure
 

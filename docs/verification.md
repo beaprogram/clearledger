@@ -12,7 +12,7 @@ Local verification on 2026-11-29, America/Halifax.
 | axe | No violations on scanned overview, allocation and mobile audit states after contrast/landmark fixes |
 | Complete Docker image | Built and started from the SSD; health reports UP |
 | Packaged-image browser tests | 2 passed against http://127.0.0.1:8092, including axe scans |
-| GitHub Actions | Supplied; not run or published |
+| GitHub Actions | [View hosted verification runs](https://github.com/beaprogram/clearledger/actions/workflows/ci.yml) |
 
 The backend suite covers invalid CSV atomic rollback, duplicate uploads, changed-reference protection, split allocations, self-review, currency mismatch, rejected proposals, concurrent approvals, over-allocation rollback, snapshot replay, expired-claim recovery, authentication, real session login/logout, CSRF, roles and malformed financial requests.
 
@@ -22,4 +22,4 @@ H2 is fast feedback only and uses Hibernate-generated tables; Oracle runs execut
 
 Known boundaries: local single organization; public fictional demo identities; no live-bank integration; no public cloud deployment; no OS-process-kill recovery automation; no high-volume benchmark claim. A future production release needs individual persistent identities, pagination, TLS, secret management and separate migration/runtime database privileges.
 
-Final manual packaged-app check: replayed the original v1 snapshot under v2. The comparison correctly changed PAY-2003 to AMBIGUOUS and PAY-2004 to SUGGESTED while preserving the source run. The app is left running on loopback port 8092 with fictional walkthrough data. No remote repository or cloud resources were created.
+Final manual packaged-app check: replayed the original v1 snapshot under v2. The comparison correctly changed PAY-2003 to AMBIGUOUS and PAY-2004 to SUGGESTED while preserving the source run. The app is left running on loopback port 8092 with fictional walkthrough data. This verification used local containers.
