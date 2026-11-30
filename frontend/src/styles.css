@@ -1,0 +1,111 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #233348;
+  background: #f3f5f7;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+a {
+  color: #11786b;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #58b9a4;
+  outline-offset: 3px;
+}
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 7px;
+}
+button {
+  transition: background 0.15s;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: #fff;
+  color: #233348;
+  border: 1px solid #cbd4dd;
+  padding: 11px 12px;
+}
+textarea {
+  resize: vertical;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 17px 0 7px;
+}
+small {
+  display: block;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 10px;
+  color: #69788b;
+  background: #f8fafb;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e3e8ee;
+}
+td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #edf0f4;
+  vertical-align: top;
+}
+td small {
+  margin-top: 5px;
+  color: #768295;
+  font-size: 12px;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}

@@ -1,0 +1,31 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23.26.4-slim@sha256:48a3d9db7fa7c2a2fdbdf5fff7502c93e807349a2d625718fe61668cc3daa844
+    environment:
+      ORACLE_RANDOM_PASSWORD: 'yes'
+      APP_USER: clearledger
+      APP_USER_PASSWORD: LocalDemoOnly42
+    ports:
+      - '127.0.0.1:1528:1521'
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ['CMD','healthcheck.sh']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  app:
+    build: .
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:oracle:thin:@oracle:1521/FREEPDB1
+      DB_USER: clearledger
+      DB_PASSWORD: LocalDemoOnly42
+    ports:
+      - '127.0.0.1:8092:8092'
+    depends_on:
+      oracle:
+        condition: service_healthy
+volumes:
+  oracle-data:

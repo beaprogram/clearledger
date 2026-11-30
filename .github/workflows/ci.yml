@@ -1,0 +1,87 @@
+name: ClearLedger verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.4-slim@sha256:48a3d9db7fa7c2a2fdbdf5fff7502c93e807349a2d625718fe61668cc3daa844
+        env:
+          ORACLE_RANDOM_PASSWORD: 'yes'
+          APP_USER: clearledger_test
+          APP_USER_PASSWORD: LocalTestOnly42
+        ports: ['1528:1521']
+        options: >-
+          --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s
+          --health-retries 30 --health-start-period 60s
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - run: mvn -B -f backend/pom.xml test
+      - run: mvn -B -f backend/pom.xml test
+        env:
+          TEST_DB_URL: jdbc:oracle:thin:@localhost:1528/FREEPDB1
+          TEST_DB_USER: clearledger_test
+          TEST_DB_PASSWORD: LocalTestOnly42
+          TEST_FLYWAY: 'true'
+          TEST_DDL_MODE: validate
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.22.1'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+  browser:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.4-slim@sha256:48a3d9db7fa7c2a2fdbdf5fff7502c93e807349a2d625718fe61668cc3daa844
+        env:
+          ORACLE_RANDOM_PASSWORD: 'yes'
+          APP_USER: clearledger
+          APP_USER_PASSWORD: LocalDemoOnly42
+        ports: ['1528:1521']
+        options: >-
+          --health-cmd healthcheck.sh --health-interval 10s --health-timeout 5s
+          --health-retries 30 --health-start-period 60s
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.22.1'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix frontend
+      - run: cd frontend && npx playwright install --with-deps chromium
+      - name: Start local test services
+        run: |
+          mvn -B -f backend/pom.xml spring-boot:run > /tmp/clearledger-api.log 2>&1 &
+          npm start --prefix frontend > /tmp/clearledger-ui.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4202/actuator/health >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/clearledger-api.log /tmp/clearledger-ui.log
+          exit 1
+      - run: npm test --prefix frontend
