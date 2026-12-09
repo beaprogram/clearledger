@@ -9,3 +9,10 @@
 *.log
 .idea/
 .vscode/
+
+# AI assistant instruction files (kept locally, not published)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursor/
